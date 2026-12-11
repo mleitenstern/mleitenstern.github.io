@@ -1,78 +1,87 @@
 ---
-import { siteConfig } from "../config";
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import logo from "../assets/logo.png";
+import { getSite } from "../lib/content";
 
-const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
-const hasExperience = siteConfig.experience && siteConfig.experience.length > 0;
-const hasEducation = siteConfig.education && siteConfig.education.length > 0;
+const site = await getSite();
+const links = site.navigation;
+
+const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+const current = normalize(Astro.url.pathname);
+const isCurrent = (href: string) => normalize(href) === current;
 ---
 
-<header
-  id="header"
-  class="fixed top-0 left-0 right-0 z-50 hidden md:block transition-all duration-300"
->
-  <nav class="max-w-7xl mx-auto px-8 py-4">
-    <ul class="flex items-center gap-8 justify-center">
-      <li>
-        <a
-          href="#about"
-          class="text-gray-300 hover:text-white transition-colors font-medium"
-        >
-          About
-        </a>
-      </li>
+<header class="sticky top-0 z-40 bg-bg/85 backdrop-blur-md" transition:animate="none">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 lg:px-8">
+    <nav aria-label="Main" class="hidden flex-1 items-center gap-8 lg:flex">
       {
-        hasProjects && (
-          <li>
-            <a
-              href="#projects"
-              class="text-gray-300 hover:text-white transition-colors font-medium"
-            >
-              Projects
-            </a>
-          </li>
-        )
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="link-underline py-1 font-medium"
+            aria-current={isCurrent(link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))
       }
-      {
-        hasExperience && (
-          <li>
-            <a
-              href="#experience"
-              class="text-gray-300 hover:text-white transition-colors font-medium"
-            >
-              Experience
-            </a>
-          </li>
-        )
-      }
-      {
-        hasEducation && (
-          <li>
-            <a
-              href="#education"
-              class="text-gray-300 hover:text-white transition-colors font-medium"
-            >
-              Education
-            </a>
-          </li>
-        )
-      }
-    </ul>
-  </nav>
+    </nav>
+
+    <div class="flex flex-1 lg:hidden">
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        class="group -ml-2 p-2"
+      >
+        <Icon name="menu" class="h-7 w-7 group-aria-expanded:hidden" />
+        <Icon name="x" class="hidden h-7 w-7 group-aria-expanded:block" />
+      </button>
+    </div>
+
+    <a href="/" aria-label={`${site.name} – Home`} class="shrink-0">
+      <Image
+        src={logo}
+        alt=""
+        width={112}
+        height={112}
+        loading="eager"
+        class="h-14 w-14 rounded-full ring-2 ring-fg transition-transform duration-700 ease-out hover:rotate-[360deg]"
+      />
+    </a>
+
+    <div class="flex flex-1 items-center justify-end gap-6">
+      <SocialLinks class="hidden lg:flex" />
+      <ThemeToggle />
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="mobile-menu absolute inset-x-4 top-full rounded-3xl bg-fg p-8 text-bg shadow-2xl lg:hidden"
+  >
+    <nav aria-label="Mobile">
+      <ul class="flex flex-col items-center gap-6 text-2xl font-semibold">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="link-underline py-1"
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <SocialLinks class="mt-8 justify-center" iconClass="h-7 w-7" />
+  </div>
 </header>
-
-<script>
-  window.addEventListener("scroll", () => {
-    const header = document.getElementById("header");
-    if (window.scrollY > 100) {
-      header?.classList.add("bg-black/80", "backdrop-blur-sm");
-    } else {
-      header?.classList.remove("bg-black/80", "backdrop-blur-sm");
-    }
-  });
-</script>
-
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
-</style>

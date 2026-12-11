@@ -1,0 +1,54 @@
+# Experience timeline on the About page, newest first.
+# Fields are explained in content/README.md ("Timeline entries").
+
+- title: Research Associate
+  organization: Chair of Automotive Technology
+  logo: /logos/orgs/tum-dark.svg
+  logoFill: true
+  date: Oct 2023 - Present
+  bullets:
+    - "Research Topic: Localization of an Autonomous Racecar on Diverse Racetracks"
+    - text: "Research Interests:"
+      items:
+        - Georeferencing of pointcloud maps in areas with GNSS outages
+        - Efficient and robust localization (CUDA)
+        - Ego-velocity estimation
+        - Continuous map optimization
+        - Online mapping
+
+- title: Software Engineer – Localization & Mapping
+  organization: TUM Autonomous Motorsport
+  link: https://tum-autonomous-motorsport.com
+  logo: /logos/orgs/tum-dark.svg
+  logoFill: true
+  date: Oct 2023 - Present
+  youtubeId: aPf3bVXzkFA
+  bullets:
+    - text: "Development of a multimodal localization & mapping framework:"
+      items:
+        - Sensor drivers/interfaces development and maintenance
+        - Calibration of perception sensors
+        - Design of software components for LiDAR/Radar localization and mapping
+        - Software deployment in testing and competition series
+
+- title: Working Student
+  organization: BMW Group
+  logo: /logos/orgs/bmw.svg
+  logoFill: true
+  date: Apr 2021 - Jul 2022
+  bullets:
+    - Research on electric motors and batteries for electric vehicles
+    - Implemented data analysis pipelines using Python
+
+- title: Head of Suspension & Development Engineer
+  organization: TUfast e.V.
+  logo: /logos/orgs/tufast-orange.webp
+  logoFill: true
+  date: Oct 2018 - August 2021
+  youtubeId: VlFc91C2YRQ
+  bullets:
+    - Concept development for racecar eb019
+    - Leading a team of 10+ members in the suspension department
+    - Construction and analysis of strength/stiffness
+    - Assembly and testing of suspension components
+    - Data analysis and testing

@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import PublicationItem from "../components/PublicationItem.astro";
+import Icon from "../components/Icon.astro";
+import { getList, getPage, getSite, type Publication } from "../lib/content";
+
+const site = await getSite();
+const page = await getPage("publications");
+const publications = await getList("publications");
+
+// Newest year first; within a year, the order from content/publications.yaml
+const byYear = new Map<number, Publication[]>();
+for (const pub of [...publications].sort((a, b) => b.year - a.year)) {
+  byYear.set(pub.year, [...(byYear.get(pub.year) ?? []), pub]);
+}
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <section class="mx-auto max-w-6xl px-6 pt-12 pb-24 md:pt-20 md:pb-32 lg:px-8">
+    <PageIntro headline={page.headline}>
+      {page.hasText && <page.Content />}
+    </PageIntro>
+    <div
+      class="fade-up mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
+      style="--delay: 550ms"
+    >
+      {
+        site.social.scholar && (
+          <a href={site.social.scholar} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <Icon name="scholar" class="h-5 w-5" /> Google Scholar
+          </a>
+        )
+      }
+    </div>
+
+    {
+      publications.length > 0 && (
+        <div class="mt-16 divide-y-2 divide-fg/15 border-t-2 border-fg/15 md:mt-24">
+          {[...byYear].map(([year, pubs]) => (
+            <section
+              aria-labelledby={`year-${year}`}
+              class="grid grid-cols-1 gap-8 py-12 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-12 md:py-16"
+            >
+              <h2
+                id={`year-${year}`}
+                data-reveal
+                class="text-5xl font-extrabold tracking-tight md:sticky md:top-28 md:self-start md:text-6xl"
+              >
+                {year}
+              </h2>
+              <ol class="space-y-14">
+                {pubs.map((pub) => (
+                  <li data-reveal>
+                    <PublicationItem publication={pub} highlight={site.name} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

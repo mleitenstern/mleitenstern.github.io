@@ -1,0 +1,48 @@
+---
+// One column of the About page's experience/education split: a heading and a
+// timeline. From the lg breakpoint on, the timeline scrolls independently.
+import Timeline from "./Timeline.astro";
+import type { TimelineEntry } from "../lib/content";
+
+interface Props {
+  id: string;
+  heading: string;
+  items: TimelineEntry[];
+}
+
+const { id, heading, items } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+{
+  items.length > 0 && (
+    <section id={id} aria-labelledby={headingId} class="flex min-h-0 scroll-mt-[5.5rem] flex-col">
+      <header class="mx-auto flex w-full max-w-3xl items-baseline justify-between gap-4 px-6 pt-12 pb-4 md:px-10">
+        <h2 id={headingId} data-reveal class="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+          {heading}
+        </h2>
+      </header>
+      <div class="relative min-h-0 flex-1">
+        <div
+          data-scroll-panel
+          tabindex="0"
+          role="region"
+          aria-labelledby={headingId}
+          class="scroll-panel h-full lg:overflow-y-auto"
+        >
+          <div class="mx-auto max-w-3xl px-6 pt-8 pb-16 md:px-10">
+            <Timeline items={items} />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="scroll-fade scroll-fade-top pointer-events-none absolute inset-x-0 top-0 hidden h-10 bg-linear-to-b from-bg to-transparent lg:block"
+        />
+        <div
+          aria-hidden="true"
+          class="scroll-fade scroll-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 hidden h-24 bg-linear-to-t from-bg to-transparent lg:block"
+        />
+      </div>
+    </section>
+  )
+}

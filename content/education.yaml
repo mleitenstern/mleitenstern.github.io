@@ -1,0 +1,36 @@
+# Education timeline on the About page, newest first.
+# Same fields as content/experience.yaml (see content/README.md, "Timeline entries").
+
+- title: Doctor's Degree
+  organization: Technical University of Munich
+  logo: /logos/orgs/tum-dark.svg
+  logoFill: true
+  date: 2023 - 2027
+  bullets:
+    - "Research Topic: Localization of an Autonomous Racecar on Diverse Racetracks"
+    - "Supervisor: Prof. Dr.-Ing. Markus Lienkamp"
+
+- title: Master of Science in Mechanical Engineering
+  organization: Technical University of Munich
+  logo: /logos/orgs/tum-dark.svg
+  logoFill: true
+  date: 2021 - 2023
+  bullets:
+    - "Master thesis topic: HD-Mapping for Autonomous Driving: Multi-Information Fusion for a Scalable Mapping Pipeline"
+    - "Semster thesis topic: Development of a Vehicle Model for the Categorization of Road Conditions with Regard to Driving Comfort"
+
+- title: Master of Science in Mechanical Engineering
+  organization: University of California, San Diego
+  logo: /logos/orgs/ucsd.webp
+  logoFill: true
+  date: 2022 - 2022
+  bullets:
+    - Semster abroad
+
+- title: Bachelor of Science in Mechanical Engineering
+  organization: Technical University of Munich
+  logo: /logos/orgs/tum-dark.svg
+  logoFill: true
+  date: 2017 - 2021
+  bullets:
+    - "Thesis Topic: Implementation of an Unscented Kalman Filter for the Estimation of the Tire-Road Fristion Potential of an Autonomous Racecar"

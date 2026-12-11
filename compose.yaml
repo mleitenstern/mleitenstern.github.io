@@ -1,36 +1,39 @@
 services:
   # Development: Astro dev server with live reload.
-  #   docker compose up --watch dev     -> http://localhost:4321
-  # Edits on the host are synced into the container (nothing is written back
-  # into the repo); changing package.json / package-lock.json rebuilds the image.
+  #   docker compose up dev             -> http://localhost:4321
+  # content/, src/ and public/ are mounted from the repo, so the container always
+  # serves the current files and edits show up immediately. The image is rebuilt on
+  # every start (cached, takes seconds) to pick up dependency/config changes.
+  # Optional: `docker compose up --watch dev` also rebuilds automatically when
+  # package.json, package-lock.json or astro.config.mjs change while running.
   dev:
     build:
       context: .
       target: dev
+    pull_policy: build
     ports:
       - "${DEV_PORT:-4321}:4321"
+    volumes:
+      - ./content:/app/content
+      - ./src:/app/src
+      - ./public:/app/public
     develop:
       watch:
-        - action: sync
-          path: ./src
-          target: /app/src
-        - action: sync
-          path: ./public
-          target: /app/public
-        - action: sync+restart
-          path: ./astro.config.mjs
-          target: /app/astro.config.mjs
         - action: rebuild
           path: package.json
         - action: rebuild
           path: package-lock.json
+        - action: rebuild
+          path: astro.config.mjs
 
   # Production-like: static build served by nginx (what goes live).
-  #   docker compose up --build prod    -> http://localhost:8088
+  #   docker compose up prod            -> http://localhost:8088
+  # Rebuilt from the current files on every start.
   prod:
     build:
       context: .
       target: prod
+    pull_policy: build
     ports:
       - "${PROD_PORT:-8088}:80"
     profiles: ["prod"]

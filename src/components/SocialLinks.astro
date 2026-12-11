@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "../lib/icons";
+import { getSite } from "../lib/content";
+
+interface Props {
+  class?: string;
+  iconClass?: string;
+}
+
+const { class: className = "", iconClass = "h-6 w-6" } = Astro.props;
+const { social } = await getSite();
+
+const links: { href?: string; label: string; icon: IconName }[] = [
+  { href: social.github, label: "GitHub", icon: "github" },
+  { href: social.linkedin, label: "LinkedIn", icon: "linkedin" },
+  { href: social.scholar, label: "Google Scholar", icon: "scholar" },
+  { href: social.email && `mailto:${social.email}`, label: "Email", icon: "mail" },
+];
+---
+
+<ul class={`flex items-center gap-4 ${className}`}>
+  {
+    links
+      .filter((link) => link.href)
+      .map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-label={link.label}
+            title={link.label}
+            {...(link.href!.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            class="block transition duration-300 hover:-translate-y-0.5 hover:text-accent"
+          >
+            <Icon name={link.icon} class={iconClass} />
+          </a>
+        </li>
+      ))
+  }
+</ul>

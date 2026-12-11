@@ -1,7 +1,311 @@
 @import "tailwindcss";
 
+/* Dark mode is toggled with a `dark` class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Semantic colors that switch with the theme: bg-bg, text-fg, text-muted, bg-accent, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+/* --accent-light / --accent-dark are set from src/config.ts in BaseLayout */
+:root {
+  --bg: #f5f5f5;
+  --fg: #171717;
+  --surface: #ffffff;
+  --muted: #595959;
+  --accent: var(--accent-light, #1a6fc9);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121212;
+  --fg: #f2f2f2;
+  --surface: #1c1c1c;
+  --muted: #a3a3a3;
+  --accent: var(--accent-dark, #5aa9ff);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'IBM Plex Mono', monospace;
-  background-color: #000;
-  color: #fff;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  /* Solid button that inverts on hover */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--fg);
+    border-radius: 0.75rem;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+  .btn-primary svg {
+    transition: transform 0.25s ease;
+  }
+  .btn-primary:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Card with a solid offset shadow */
+  .card-offset {
+    border: 2px solid var(--fg);
+    border-radius: 1.5rem;
+    background: var(--surface);
+    box-shadow: 8px 8px 0 0 var(--fg);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  /* Underline that grows on hover and stays for the current page */
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover,
+  .link-underline[aria-current="page"] {
+    background-size: 100% 2px;
+  }
+}
+
+/* ---- Animations ------------------------------------------------------------ */
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Headline words, staggered by --i */
+.word {
+  display: inline-block;
+  opacity: 0;
+  animation: word-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 70ms + var(--delay, 0ms));
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Reveal on scroll (only hidden when JS is running, see src/scripts/site.ts) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Timeline line grows with scroll progress (--progress set by site.ts) */
+.timeline-line {
+  transform-origin: top;
+  transform: scaleY(var(--progress, 0));
+}
+html:not(.js) .timeline-line {
+  transform: none;
+}
+
+.timeline-dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.4s ease 0.25s;
+}
+.is-visible > .timeline-dot::after,
+html:not(.js) .timeline-dot::after {
+  transform: scale(1);
+}
+
+/* Logo markers pop in when their entry is revealed (`scale` leaves Tailwind's
+   `translate` untouched) */
+.js .timeline-logo {
+  scale: 0.5;
+  transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+}
+.js .is-visible > .timeline-logo {
+  scale: 1;
+}
+
+/* Independently scrolling columns: the scrollbar only shows while the column is
+   hovered or focused, so the divider stays the only line; fades at the top and
+   bottom hint that there is more to scroll. */
+.scroll-panel {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.scroll-panel:hover,
+.scroll-panel:focus-visible {
+  scrollbar-color: color-mix(in oklab, var(--fg) 30%, transparent) transparent;
+}
+.scroll-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.scroll-fade {
+  transition: opacity 0.3s ease;
+}
+.scroll-panel[data-at-end] ~ .scroll-fade-bottom,
+.scroll-panel[data-at-start] ~ .scroll-fade-top {
+  opacity: 0;
+}
+
+/* Racetrack drawn around the hero photo */
+.race-track {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.2s ease-in-out 0.3s forwards;
+}
+
+/* Text rendered from Markdown (content/pages/*.md): paragraphs, links, lists */
+.rich-text > * + * {
+  margin-top: 1em;
+}
+.rich-text a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rich-text strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+.rich-text h2 {
+  margin-top: 2em;
+  font-size: 1.75em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.rich-text h3 {
+  margin-top: 1.5em;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--fg);
+}
+.rich-text ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.rich-text ol {
+  list-style: decimal;
+  padding-left: 1.25em;
+}
+.rich-text li + li {
+  margin-top: 0.4em;
+}
+.rich-text li::marker {
+  color: var(--accent);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+.mobile-menu[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .timeline-line {
+    transform: none;
+  }
+  .race-dot {
+    display: none;
+  }
 }

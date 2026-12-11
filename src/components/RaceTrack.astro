@@ -1,0 +1,36 @@
+---
+// Decorative racetrack that draws itself around the hero photo,
+// with a dot lapping it (a nod to localization on the racetrack).
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+// Runs close to the edges of the viewBox so it stays visible outside the photo card.
+// No vector-effect="non-scaling-stroke" on the track: with it, Chrome measures the
+// dash in screen pixels, so the pathLength-based draw-in stops short of a full lap.
+const track =
+  "M70 16 C150 4 260 22 330 12 C380 6 394 40 390 110 C387 170 378 220 384 280 C390 340 396 400 388 450 C380 500 350 510 290 508 C210 505 140 514 80 508 C30 503 10 480 12 420 C14 340 4 280 8 200 C12 120 6 60 22 34 C32 20 48 19 70 16 Z";
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 400 520"
+  preserveAspectRatio="none"
+  fill="none"
+  class={className}
+>
+  <path
+    d={track}
+    pathLength="1"
+    class="race-track stroke-accent/50"
+    stroke-width="2.5"
+    stroke-linecap="round"></path>
+  <g class="race-dot" opacity="0">
+    <circle r="11" class="fill-red-600/25 dark:fill-red-500/30"></circle>
+    <circle r="5" class="fill-red-600 dark:fill-red-500"></circle>
+    <set attributeName="opacity" to="1" begin="2.5s" fill="freeze"></set>
+    <animateMotion dur="9s" begin="2.5s" repeatCount="indefinite" rotate="auto" path={track}
+    ></animateMotion>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+---
+// Vertical timeline whose line fills as you scroll (see src/scripts/site.ts).
+import BulletList from "./BulletList.astro";
+import YouTube from "./YouTube.astro";
+import type { TimelineEntry } from "../lib/content";
+
+interface Props {
+  /** Entries from content/experience.yaml or content/education.yaml */
+  items: TimelineEntry[];
+}
+
+const { items } = Astro.props;
+---
+
+<div data-timeline class="relative">
+  <div aria-hidden="true" class="absolute top-2 bottom-2 left-5.5 w-1 -translate-x-1/2 rounded-full bg-fg/10 sm:left-6"></div>
+  <div aria-hidden="true" class="timeline-line absolute top-2 bottom-2 left-5.5 w-1 -translate-x-1/2 rounded-full bg-accent sm:left-6"></div>
+
+  <ol class="space-y-12">
+    {
+      items.map((item) => (
+        <li data-reveal class="relative pl-14 sm:pl-16">
+          {item.logo ? (
+            <span
+              aria-hidden="true"
+              class="timeline-logo absolute -top-2 left-5.5 grid h-11 w-11 -translate-x-1/2 place-items-center overflow-hidden rounded-full border-2 border-accent bg-white sm:-top-2.5 sm:left-6 sm:h-12 sm:w-12"
+            >
+              <img
+                src={item.logo}
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy"
+                decoding="async"
+                class:list={["h-full w-full object-contain", item.logoFill ? "p-0" : "p-1.5"]}
+              />
+            </span>
+          ) : (
+            <span
+              aria-hidden="true"
+              class="timeline-dot absolute top-0.5 left-5.5 h-6 w-6 sm:left-6 -translate-x-1/2 rounded-full border-[3px] border-accent bg-bg"
+            />
+          )}
+          <h3 class="text-lg leading-snug font-bold md:text-xl">{item.title}</h3>
+          <p class="mt-1 font-semibold text-accent">
+            {item.link ? (
+              <a href={item.link} target="_blank" rel="noopener noreferrer" class="link-underline">
+                {item.organization}
+              </a>
+            ) : (
+              item.organization
+            )}
+          </p>
+          <p class="mt-1 font-mono text-sm text-muted">{item.date}</p>
+          {item.bullets.length > 0 && <BulletList bullets={item.bullets} />}
+          {item.youtubeId && <YouTube id={item.youtubeId} title={`${item.title} – ${item.organization}`} />}
+        </li>
+      ))
+    }
+  </ol>
+</div>
