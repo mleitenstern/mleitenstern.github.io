@@ -6,6 +6,8 @@
   skills:
     - name: C++
       logo: /logos/skills/cplusplus.svg
+    - name: CUDA
+      logo: /logos/skills/nvidia.svg
     - name: Python
       logo: /logos/skills/python.svg
 

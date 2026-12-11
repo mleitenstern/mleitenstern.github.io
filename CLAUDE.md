@@ -44,7 +44,7 @@ A multi-page site whose content lives in `content/` (see `content/README.md`, th
 - **Icons** (`src/lib/icons.ts`): Tabler icon SVG paths; `Icon.astro` renders them and the skills schema accepts their names
 - **Images** (`src/assets/`): optimized at build time with `astro:assets` (`<Image />`); `public/logo.png` is the favicon
 - **Project media** (`public/projects/<name>/`): logos, preview videos (MP4 converted from the repos' GIFs with ffmpeg) and poster images, referenced by path from `content/projects.yaml`
-- **Logos** (`public/logos/`): `skills/` (Devicon, MIT; Ubuntu from Simple Icons, CC0; `ros-dark.svg` is a light recolor for dark mode) and `orgs/` (organization logos for the timeline markers, from Wikimedia/the organizations' sites; raster logos resized to 160 px WebP)
+- **Logos** (`public/logos/`): `skills/` (Devicon, MIT; Ubuntu and NVIDIA (for CUDA) from Simple Icons, CC0; `ros-dark.svg` is a light recolor for dark mode) and `orgs/` (organization logos for the timeline markers, from Wikimedia/the organizations' sites; raster logos resized to 160 px WebP)
 - **GitHub stats** (`src/lib/github.ts`): fetches star counts at build time; failures just omit the badge. Uses `GITHUB_TOKEN` if set (the deploy workflow passes it)
 
 ### Key Architectural Decisions
