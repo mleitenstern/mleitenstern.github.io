@@ -1,0 +1,36 @@
+services:
+  # Development: Astro dev server with live reload.
+  #   docker compose up --watch dev     -> http://localhost:4321
+  # Edits on the host are synced into the container (nothing is written back
+  # into the repo); changing package.json / package-lock.json rebuilds the image.
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "${DEV_PORT:-4321}:4321"
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: sync
+          path: ./public
+          target: /app/public
+        - action: sync+restart
+          path: ./astro.config.mjs
+          target: /app/astro.config.mjs
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
+
+  # Production-like: static build served by nginx (what goes live).
+  #   docker compose up --build prod    -> http://localhost:8088
+  prod:
+    build:
+      context: .
+      target: prod
+    ports:
+      - "${PROD_PORT:-8088}:80"
+    profiles: ["prod"]
