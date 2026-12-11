@@ -1,0 +1,25 @@
+---
+// Extra text pages: every content/pages/<name>.md that isn't one of the built-in
+// pages below becomes a page at /<name>/ (for example an imprint). Link it from
+// the navigation in content/site.yaml if it should appear in the menu.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { getPage, getPages } from "../lib/content";
+
+export async function getStaticPaths() {
+  const builtIn = new Set(["home", "about", "projects", "publications", "404"]);
+  const pages = await getPages();
+  return pages.filter((page) => !builtIn.has(page.id)).map((page) => ({ params: { slug: page.id } }));
+}
+
+const page = await getPage(Astro.params.slug);
+---
+
+<BaseLayout title={page.title ?? page.headline} description={page.description}>
+  <section class="mx-auto max-w-3xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
+    <PageIntro headline={page.headline} />
+    <div data-reveal class="rich-text mt-12 text-lg leading-relaxed md:mt-16">
+      <page.Content />
+    </div>
+  </section>
+</BaseLayout>

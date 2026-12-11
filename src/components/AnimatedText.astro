@@ -1,0 +1,26 @@
+---
+// Headline whose words fade and slide in one after another.
+interface Props {
+  text: string;
+  as?: "h1" | "h2" | "p";
+  class?: string;
+  /** Extra delay before the first word, in ms */
+  delay?: number;
+}
+
+const { text, as: Tag = "h1", class: className, delay = 0 } = Astro.props;
+const words = text.split(" ");
+---
+
+<Tag class={className}>
+  <span class="sr-only">{text}</span>
+  {
+    words.map((word, i) => (
+      <Fragment>
+        <span class="word" aria-hidden="true" style={`--i: ${i}; --delay: ${delay}ms`}>
+          {word}
+        </span>{" "}
+      </Fragment>
+    ))
+  }
+</Tag>

@@ -1,0 +1,49 @@
+# Open-source projects on the Projects page, in this order.
+# Media and logos are files in public/projects/<name>/. Fields are explained in
+# content/README.md ("Projects").
+
+- name: FAR-LIO
+  description: A highly efficient, CUDA-accelerated framework for Fast, Accurate, and Robust LiDAR-Inertial Odometry, deployed on an autonomous race car in the Abu Dhabi Autonomous Racing League (A2RL).
+  logo: /projects/far-lio/logo.svg
+  media:
+    - src: /projects/far-lio/onboard.mp4
+      poster: /projects/far-lio/onboard.webp
+      caption: Onboard camera
+    - src: /projects/far-lio/odometry.mp4
+      poster: /projects/far-lio/odometry.webp
+      caption: FAR-LIO odometry
+  github: https://github.com/TUMFTM/FAR-LIO
+  docs: https://tumftm.github.io/FAR-LIO
+  paper:
+    label: arXiv 2026
+    url: https://arxiv.org/abs/2606.26010
+  license: Apache-2.0
+  tags: [C++, CUDA, ROS 2, LiDAR, SLAM]
+
+- name: FlexCloud
+  description: Direct, modular georeferencing and drift correction of point cloud maps. Available as pip package and as ROS 2 package.
+  logo: /projects/flexcloud/logo.svg
+  media:
+    - src: /projects/flexcloud/preview.mp4
+      poster: /projects/flexcloud/preview.webp
+  github: https://github.com/TUMFTM/FlexCloud
+  docs: https://tumftm.github.io/FlexCloud
+  paper:
+    label: VEHITS 2025
+    url: https://doi.org/10.5220/0013359600003941
+  license: GPL-3.0
+  tags: [C++, ROS 2, pip, Point Clouds, Georeferencing]
+
+- name: PointCloudCrafter
+  description: A toolkit for extracting, manipulating and evaluating point clouds and 3D maps from rosbags and files. Available as pip package and as ROS 2 package.
+  logo: /projects/pointcloudcrafter/logo.svg
+  media:
+    - src: /projects/pointcloudcrafter/wordmark.svg
+      background: "#ffffff"
+  github: https://github.com/TUMFTM/PointCloudCrafter
+  docs: https://tumftm.github.io/PointCloudCrafter
+  paper:
+    label: JOSS 2026
+    url: https://doi.org/10.21105/joss.10459
+  license: Apache-2.0
+  tags: [C++, ROS 2, pip, PCL, Point Clouds]

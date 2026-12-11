@@ -1,0 +1,31 @@
+# Skill groups on the About page, one column each, in this order.
+# Each skill has a logo (a file in public/logos/skills/) and, if the logo is too
+# dark for dark mode, a lighter `logoDark` variant.
+
+- title: Programming & Scientific Computing
+  skills:
+    - name: C++
+      logo: /logos/skills/cplusplus.svg
+    - name: Python
+      logo: /logos/skills/python.svg
+
+- title: Frameworks & Tools
+  skills:
+    - name: ROS 2
+      logo: /logos/skills/ros.svg
+      logoDark: /logos/skills/ros-dark.svg
+    - name: CMake
+      logo: /logos/skills/cmake.svg
+    - name: GoogleTest
+      logo: /logos/skills/google.svg
+
+- title: Development & Deployment
+  skills:
+    - name: Docker
+      logo: /logos/skills/docker.svg
+    - name: CI/CD
+      logo: /logos/skills/gitlab.svg
+    - name: Git
+      logo: /logos/skills/git.svg
+    - name: Ubuntu
+      logo: /logos/skills/ubuntu.svg

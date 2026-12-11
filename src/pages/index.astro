@@ -1,39 +1,64 @@
 ---
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
-import Experience from "../components/Experience.astro";
-import Education from "../components/Education.astro";
-import Footer from "../components/Footer.astro";
-import { siteConfig } from "../config";
-import "../styles/global.css";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AnimatedText from "../components/AnimatedText.astro";
+import RaceTrack from "../components/RaceTrack.astro";
+import Icon from "../components/Icon.astro";
+import profile from "../assets/profile.jpg";
+import { getPage, getSite } from "../lib/content";
+
+const site = await getSite();
+const home = await getPage("home");
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="logo.png" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={siteConfig.description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <title>{siteConfig.name} - {siteConfig.title}</title>
-  </head>
-  <body>
-    <Header />
-    <section>
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Education />
-    </section>
-    <Footer />
-  </body>
-</html>
+<BaseLayout description={home.description}>
+  <section
+    class="mx-auto grid max-w-6xl items-center gap-14 px-6 pt-10 pb-24 md:min-h-[calc(100svh-6rem)] md:grid-cols-2 md:pt-6 lg:gap-20 lg:px-8"
+  >
+    <div class="relative isolate order-2 mx-auto w-full max-w-xs sm:max-w-sm md:order-1 md:max-w-md">
+      <!-- --track: gap between photo and track, kept within the page margin at each breakpoint -->
+      <RaceTrack class="absolute -z-10 [--track:1.5rem] sm:[--track:2.5rem] md:[--track:1.25rem] lg:[--track:1.75rem] xl:[--track:2.5rem] inset-[calc(var(--track)*-1)] h-[calc(100%+var(--track)*2)] w-[calc(100%+var(--track)*2)]" />
+      <div class="card-offset fade-up p-3">
+        <Image
+          src={profile}
+          alt={`Portrait of ${site.name}`}
+          widths={[320, 480, 640, 908]}
+          sizes="(min-width: 768px) 28rem, 80vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/5] w-full rounded-2xl object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="order-1 md:order-2">
+      <p class="fade-up font-mono text-sm tracking-widest text-accent uppercase">
+        {home.eyebrow ?? site.title}
+      </p>
+      <AnimatedText
+        text={home.headline}
+        class="mt-4 text-5xl leading-[1.05] font-extrabold tracking-tight text-balance lg:text-6xl xl:text-7xl"
+        delay={150}
+      />
+      <div
+        data-intro
+        class="rich-text fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
+        style="--delay: 600ms"
+      >
+        <home.Content />
+      </div>
+      <div class="fade-up mt-10 flex flex-wrap items-center gap-6" style="--delay: 800ms">
+        <a href="/about/" class="btn-primary">
+          About me <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+        {
+          site.social.email && (
+            <a href={`mailto:${site.social.email}`} class="link-underline text-lg font-semibold">
+              Contact
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

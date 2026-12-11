@@ -1,0 +1,144 @@
+---
+// One project as an open row (no card): media on one side, text on the other,
+// alternating sides from row to row on large screens.
+import Icon from "./Icon.astro";
+import type { Project } from "../lib/content";
+import { getRepoStats, formatCount } from "../lib/github";
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const number = String(index + 1).padStart(2, "0");
+const stats = project.github ? await getRepoStats(project.github) : undefined;
+const { media } = project;
+const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src);
+const mediaRight = index % 2 === 1;
+---
+
+<article
+  class:list={[
+    "grid grid-cols-1 gap-8 py-12 md:py-16",
+    { "lg:grid-cols-2 lg:items-center lg:gap-16": media.length > 0 },
+  ]}
+>
+  {
+    media.length > 0 && (
+      <div
+        data-reveal
+        class:list={["grid gap-4", { "md:grid-cols-2 lg:grid-cols-1": media.length > 1, "lg:order-2": mediaRight }]}
+      >
+        {media.map((item) => (
+          <figure>
+            <div
+              class="aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-fg/10"
+              style={item.background ? `background: ${item.background}` : undefined}
+            >
+              {isVideo(item.src) ? (
+                <video
+                  data-autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster={item.poster}
+                  aria-label={item.caption ?? `${project.name} preview`}
+                  class="h-full w-full object-cover"
+                >
+                  <source src={item.src} type={item.src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+                </video>
+              ) : (
+                <img
+                  src={item.src}
+                  alt={item.caption ?? `${project.name} preview`}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={["h-full w-full", item.background ? "object-contain p-6" : "object-cover"]}
+                />
+              )}
+            </div>
+            {item.caption && (
+              <figcaption class="mt-2 text-center font-mono text-xs text-muted">{item.caption}</figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+    )
+  }
+
+  <div data-reveal style="--delay: 120ms" class="flex flex-col">
+    <div class="flex items-center gap-3">
+      {
+        project.logo && (
+          <img src={project.logo} alt="" width="48" height="48" loading="lazy" class="h-12 w-12 shrink-0 rounded-xl" />
+        )
+      }
+      <span class="flex-1 font-mono text-sm text-accent">{number}</span>
+      {
+        stats && project.github && (
+          <a
+            href={`${project.github}/stargazers`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`${stats.stars} stars on GitHub`}
+            class="flex shrink-0 items-center gap-1.5 rounded-full border-2 border-fg px-3 py-1 font-mono text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+          >
+            <Icon name="star" class="h-4 w-4" />
+            {formatCount(stats.stars)}
+            <span class="sr-only">stars on GitHub</span>
+          </a>
+        )
+      }
+    </div>
+    <h3 class="mt-4 text-3xl leading-tight font-extrabold tracking-tight break-words md:text-4xl">
+      {project.name}
+    </h3>
+
+    <p class="mt-5 text-lg leading-relaxed text-fg/85">{project.description}</p>
+
+    {
+      project.tags.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <li class="rounded-full bg-fg/5 px-3 py-1 font-mono text-sm text-muted">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+      {
+        project.github && (
+          <a href={project.github} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <Icon name="github" class="h-5 w-5" /> Code
+          </a>
+        )
+      }
+      {
+        project.docs && (
+          <a href={project.docs} target="_blank" rel="noopener noreferrer" class="link-underline inline-flex items-center gap-2 font-semibold">
+            <Icon name="book" class="h-5 w-5" /> Docs
+          </a>
+        )
+      }
+      {
+        project.paper && (
+          <a href={project.paper.url} target="_blank" rel="noopener noreferrer" class="link-underline inline-flex items-center gap-2 font-semibold">
+            <Icon name="paper" class="h-5 w-5" /> {project.paper.label}
+          </a>
+        )
+      }
+      {
+        project.link && (
+          <a href={project.link} target="_blank" rel="noopener noreferrer" class="link-underline inline-flex items-center gap-2 font-semibold">
+            <Icon name="external-link" class="h-5 w-5" /> Website
+          </a>
+        )
+      }
+    </div>
+
+    {project.license && <p class="mt-6 font-mono text-xs text-muted">License: {project.license}</p>}
+  </div>
+</article>

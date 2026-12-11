@@ -1,0 +1,124 @@
+# Publications on the Publications page, newest first (grouped by year automatically).
+# Copied from Google Scholar and completed with DOIs and full author lists from
+# Crossref/arXiv. Fields are explained in content/README.md ("Publications").
+# Your own name (from content/site.yaml) is highlighted in the author lists.
+
+- title: "PointCloudCrafter: Tools for Handling, Manipulating and Analyzing of Point Clouds"
+  authors:
+    - Dominik Kulmer
+    - Maximilian Leitenstern
+  venue: "Journal of Open Source Software, vol. 11, no. 122, p. 10459"
+  year: 2026
+  type: journal
+  doi: 10.21105/joss.10459
+  code: https://github.com/TUMFTM/PointCloudCrafter
+
+- title: "FAR-LIO: Enabling High-Speed Autonomy through Fast, Accurate, and Robust LiDAR-Inertial Odometry"
+  authors:
+    - Maximilian Leitenstern
+    - Marcel Weinmann
+    - Patrick Haft
+    - Tobias Lasser
+    - Dominik Kulmer
+    - Markus Lienkamp
+  venue: "arXiv preprint arXiv:2606.26010"
+  year: 2026
+  type: preprint
+  note: "Accepted at IROS 2026"
+  arxiv: "2606.26010"
+  code: https://github.com/TUMFTM/FAR-LIO
+
+- title: "Head-to-Head Autonomous Racing at the Limits of Handling in the A2RL Challenge"
+  authors:
+    - Simon Hoffmann
+    - Simon Sagmeister
+    - Tobias Betz
+    - Joscha Bongard
+    - Sascha Büttner
+    - Dominic Ebner
+    - Daniel Esser
+    - Georg Jank
+    - Sven Goblirsch
+    - Alexander Langmann
+    - Maximilian Leitenstern
+    - Levent Ögretmen
+    - Phillip Pitschi
+    - Ann-Kathrin Schwehn
+    - Cornelius Schröder
+    - Marcel Weinmann
+    - Frederik Werner
+    - Boris Lohmann
+    - Johannes Betz
+    - Markus Lienkamp
+  venue: "arXiv preprint arXiv:2602.08571"
+  year: 2026
+  type: preprint
+  arxiv: "2602.08571"
+
+- title: "End-to-End Latency Optimization for Containerized ROS 2 Autonomous Driving Software"
+  authors:
+    - Tobias Betz
+    - Harun Teper
+    - Dominic Ebner
+    - Maximilian Leitenstern
+    - Simon Sagmeister
+    - Marcel Weinmann
+    - Jian-Jia Chen
+    - Markus Lienkamp
+  venue: "IEEE Access, vol. 13, pp. 112654–112672"
+  year: 2025
+  type: journal
+  doi: 10.1109/ACCESS.2025.3582868
+
+- title: "FlexCloud: Direct, Modular Georeferencing and Drift-Correction of Point Cloud Maps"
+  authors:
+    - Maximilian Leitenstern
+    - Marko Alten
+    - Christian Bolea-Schaser
+    - Dominik Kulmer
+    - Marcel Weinmann
+    - Markus Lienkamp
+  venue: "11th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2025), pp. 157–165"
+  year: 2025
+  type: conference
+  doi: 10.5220/0013359600003941
+  arxiv: "2502.00395"
+  code: https://github.com/TUMFTM/FlexCloud
+
+- title: "OpenLiDARMap: Zero-Drift Point Cloud Mapping Using Map Priors"
+  authors:
+    - Dominik Kulmer
+    - Maximilian Leitenstern
+    - Marcel Weinmann
+    - Markus Lienkamp
+  venue: "11th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2025), pp. 178–188"
+  year: 2025
+  type: conference
+  doi: 10.5220/0013405400003941
+  arxiv: "2501.11111"
+  code: https://github.com/TUMFTM/OpenLiDARMap
+
+- title: "FlexMap Fusion: Georeferencing and Automated Conflation of HD Maps with OpenStreetMap"
+  authors:
+    - Maximilian Leitenstern
+    - Florian Sauerbeck
+    - Dominik Kulmer
+    - Johannes Betz
+  venue: "2024 IEEE Intelligent Vehicles Symposium (IV), pp. 272–278"
+  year: 2024
+  type: conference
+  doi: 10.1109/IV55156.2024.10588414
+  code: https://github.com/TUMFTM/FlexMap_Fusion
+
+- title: "Multi-LiDAR Localization and Mapping Pipeline for Urban Autonomous Driving"
+  authors:
+    - Florian Sauerbeck
+    - Dominik Kulmer
+    - Markus Pielmeier
+    - Maximilian Leitenstern
+    - Christoph Weiß
+    - Johannes Betz
+  venue: "2023 IEEE SENSORS, pp. 1–4"
+  year: 2023
+  type: conference
+  doi: 10.1109/SENSORS56945.2023.10325207

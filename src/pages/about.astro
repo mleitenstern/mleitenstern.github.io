@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Skills from "../components/Skills.astro";
+import TimelinePanel from "../components/TimelinePanel.astro";
+import profile from "../assets/profile.jpg";
+import { getList, getPage, getSite } from "../lib/content";
+
+const site = await getSite();
+const about = await getPage("about");
+const experience = await getList("experience");
+const education = await getList("education");
+---
+
+<BaseLayout title={about.title} description={about.description}>
+  <section class="mx-auto max-w-6xl px-6 pt-12 md:pt-20 lg:px-8">
+    <PageIntro headline={about.headline} />
+
+    <div class="mt-16 grid items-center gap-14 md:mt-24 md:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div data-reveal>
+        <h2 class="font-mono text-sm tracking-widest text-muted uppercase">{about.sections.biography}</h2>
+        <div class="rich-text mt-5 text-lg leading-relaxed">
+          <about.Content />
+        </div>
+        <SocialLinks class="mt-8" iconClass="h-7 w-7" />
+      </div>
+      <div data-reveal style="--delay: 150ms" class="mx-auto w-full max-w-xs sm:max-w-sm">
+        <div class="card-offset p-3">
+          <Image
+            src={profile}
+            alt={`Portrait of ${site.name}`}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 768px) 24rem, 80vw"
+            class="aspect-[4/5] w-full rounded-2xl object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Skills heading={about.sections.skills} />
+
+  <!--
+    Experience and education: full-width columns split by one vertical line.
+    From lg on, the section fills the screen below the header (5.5rem) and each
+    column scrolls on its own; below lg they stack with a horizontal line.
+  -->
+  <section
+    aria-label="Experience and education"
+    class="scroll-mt-[5.5rem] pb-16 lg:h-[calc(100svh-5.5rem)] lg:min-h-[32rem] lg:pb-0"
+  >
+    <div class="grid h-full grid-cols-1 divide-y-2 divide-fg/15 lg:grid-cols-2 lg:divide-x-2 lg:divide-y-0">
+      <TimelinePanel id="experience" heading={about.sections.experience} items={experience} />
+      <TimelinePanel id="education" heading={about.sections.education} items={education} />
+    </div>
+  </section>
+</BaseLayout>

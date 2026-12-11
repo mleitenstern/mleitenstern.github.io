@@ -1,0 +1,27 @@
+---
+// Centered page headline with an optional intro text (the slot, usually the
+// Markdown text of a page in content/pages/).
+import AnimatedText from "./AnimatedText.astro";
+
+interface Props {
+  headline: string;
+}
+
+const { headline } = Astro.props;
+---
+
+<AnimatedText
+  text={headline}
+  class="text-center text-5xl font-extrabold tracking-tight text-balance sm:text-6xl lg:text-8xl"
+/>
+{
+  Astro.slots.has("default") && (
+    <div
+      data-intro
+      class="rich-text fade-up mx-auto mt-6 max-w-2xl text-center text-lg text-muted md:text-xl"
+      style="--delay: 400ms"
+    >
+      <slot />
+    </div>
+  )
+}

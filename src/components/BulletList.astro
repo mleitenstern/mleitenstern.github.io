@@ -1,0 +1,62 @@
+---
+// Bullet points of a timeline entry, from content/experience.yaml and education.yaml:
+// - "Label: text" (a short label before ": ") shows the label as a caption above the text
+// - { text, items } shows `text` as a caption above a list of the items
+// - other text is a point with a chevron marker; consecutive points form one list
+import Icon from "./Icon.astro";
+import type { Bullet } from "../lib/content";
+
+interface Props {
+  bullets: Bullet[];
+}
+
+const { bullets } = Astro.props;
+
+type Block = { kind: "fact"; label: string; text: string } | { kind: "list"; caption?: string; items: string[] };
+
+const blocks: Block[] = [];
+for (const bullet of bullets) {
+  if (typeof bullet !== "string") {
+    blocks.push({ kind: "list", caption: bullet.text.replace(/:\s*$/, ""), items: bullet.items });
+    continue;
+  }
+  // "Research Topic: Localization …" → label "Research Topic", text "Localization …"
+  const match = bullet.match(/^([^:]{1,40}):\s+(.+)$/s);
+  const last = blocks.at(-1);
+  if (match) blocks.push({ kind: "fact", label: match[1].trim(), text: match[2] });
+  else if (last?.kind === "list" && !last.caption) last.items.push(bullet);
+  else blocks.push({ kind: "list", items: [bullet] });
+}
+
+const captionClass = "font-mono text-xs leading-snug font-medium tracking-widest text-balance text-accent uppercase";
+---
+
+<div class="mt-5 space-y-5">
+  {
+    blocks.map((block) =>
+      block.kind === "fact" ? (
+        <div>
+          <p class={captionClass}>{block.label}<span class="sr-only">:</span></p>
+          <p class="mt-1.5 leading-relaxed font-medium text-fg">{block.text}</p>
+        </div>
+      ) : (
+        <div>
+          {block.caption && <p class={`${captionClass} mb-3`}>{block.caption}</p>}
+          <ul class="space-y-2.5">
+            {block.items.map((item) => (
+              <li class="flex gap-3 leading-relaxed text-fg/85">
+                <span
+                  aria-hidden="true"
+                  class="mt-[0.2rem] grid h-5 w-5 shrink-0 place-items-center rounded-md bg-accent/12 text-accent"
+                >
+                  <Icon name="chevron-right" class="h-3.5 w-3.5 stroke-[3]" />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    )
+  }
+</div>

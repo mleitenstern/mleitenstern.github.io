@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle dark mode"
+  title="Toggle dark mode"
+  class="group flex h-10 w-10 items-center justify-center rounded-full bg-fg text-bg transition-transform duration-300 hover:scale-110 active:scale-95"
+>
+  <Icon name="moon" class="h-5 w-5 transition-transform duration-500 group-hover:-rotate-12 dark:hidden" />
+  <Icon name="sun" class="hidden h-5 w-5 transition-transform duration-500 group-hover:rotate-90 dark:block" />
+</button>

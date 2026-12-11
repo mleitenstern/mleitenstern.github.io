@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Icon from "../components/Icon.astro";
+import { getList, getPage, getSite } from "../lib/content";
+
+const site = await getSite();
+const page = await getPage("projects");
+const projects = await getList("projects");
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <section class="mx-auto max-w-6xl px-6 pt-12 pb-24 md:pt-20 md:pb-32 lg:px-8">
+    <PageIntro headline={page.headline}>
+      {page.hasText && <page.Content />}
+    </PageIntro>
+
+    {
+      projects.length > 0 ? (
+        <div class="mt-16 divide-y-2 divide-fg/15 border-y-2 border-fg/15 md:mt-24">
+          {projects.map((project, index) => (
+            <ProjectCard project={project} index={index} />
+          ))}
+        </div>
+      ) : (
+        <div data-reveal class="mx-auto mt-16 max-w-2xl md:mt-24">
+          <div class="card-offset flex flex-col items-center p-10 text-center">
+            <Icon name="code" class="h-12 w-12 text-accent" />
+            <h2 class="mt-4 text-2xl font-bold">Open-Source Projects Are on Their Way</h2>
+            <p class="mt-3 text-muted">In the meantime, have a look at my GitHub profile.</p>
+            {site.social.github && (
+              <a href={site.social.github} target="_blank" rel="noopener noreferrer" class="btn-primary mt-8">
+                <Icon name="github" class="h-5 w-5" /> GitHub
+              </a>
+            )}
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+# Site-wide settings. See content/README.md for how editing works.
+
+name: Maximilian Leitenstern
+# Shown above the headline on the home page and in the browser tab of the home page
+title: Software Engineer | Research Scientist
+# Default description for search engines and link previews
+description: Portfolio website of Maximilian Leitenstern
+
+# Accent color in light and dark mode (links, timeline, highlights)
+accentColor: "#1a6fc9"
+accentColorDark: "#5aa9ff"
+
+# Contact links, shown as icons in the header, footer and biography.
+# Remove a line to hide that link.
+social:
+  email: maxi.leitenstern@gmail.com
+  linkedin: https://www.linkedin.com/in/maximilian-leitenstern-a8a4551b1/
+  github: https://github.com/mleitenstern
+  scholar: https://scholar.google.de/citations?user=uDeiLWcAAAAJ&hl=de&oi=ao
+
+# Links in the header menu, in this order
+navigation:
+  - label: Home
+    href: /
+  - label: About
+    href: /about/
+  - label: Projects
+    href: /projects/
+  - label: Publications
+    href: /publications/
