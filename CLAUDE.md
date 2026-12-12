@@ -60,7 +60,7 @@ A multi-page site whose content lives in `content/` (see `content/README.md`, th
 - Tailwind CSS v4 via the Vite plugin; dark variant is `@custom-variant dark` (class-based)
 - No linting or testing framework is configured
 - All components are `.astro` (no React/Vue)
-- Fonts (Google Fonts): Montserrat for text and headings, IBM Plex Mono for small labels and dates
+- Fonts (Google Fonts): Bricolage Grotesque for headings (`h1`–`h4` in the base layer, `--font-display` / `font-display`), Montserrat for text, IBM Plex Mono for small labels and dates
 - Animations respect `prefers-reduced-motion`; elements with `data-reveal` fade in on scroll (only hidden when JS runs)
 - Don't put `data-reveal` on an element that also animates on hover (both use `transform`); wrap it instead
 

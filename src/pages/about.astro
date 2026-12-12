@@ -27,15 +27,13 @@ const education = await getList("education");
         <SocialLinks class="mt-8" iconClass="h-7 w-7" />
       </div>
       <div data-reveal style="--delay: 150ms" class="mx-auto w-full max-w-xs sm:max-w-sm">
-        <div class="card-offset p-3">
-          <Image
-            src={profile}
-            alt={`Portrait of ${site.name}`}
-            widths={[320, 480, 640]}
-            sizes="(min-width: 768px) 24rem, 80vw"
-            class="aspect-[4/5] w-full rounded-2xl object-cover"
-          />
-        </div>
+        <Image
+          src={profile}
+          alt={`Portrait of ${site.name}`}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 768px) 24rem, 80vw"
+          class="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-fg/10"
+        />
       </div>
     </div>
   </section>

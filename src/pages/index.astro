@@ -18,7 +18,7 @@ const home = await getPage("home");
     <div class="relative isolate order-2 mx-auto w-full max-w-xs sm:max-w-sm md:order-1 md:max-w-md">
       <!-- --track: gap between photo and track, kept within the page margin at each breakpoint -->
       <RaceTrack class="absolute -z-10 [--track:1.5rem] sm:[--track:2.5rem] md:[--track:1.25rem] lg:[--track:1.75rem] xl:[--track:2.5rem] inset-[calc(var(--track)*-1)] h-[calc(100%+var(--track)*2)] w-[calc(100%+var(--track)*2)]" />
-      <div class="card-offset fade-up p-3">
+      <div class="fade-up">
         <Image
           src={profile}
           alt={`Portrait of ${site.name}`}
@@ -26,7 +26,7 @@ const home = await getPage("home");
           sizes="(min-width: 768px) 28rem, 80vw"
           loading="eager"
           fetchpriority="high"
-          class="aspect-[4/5] w-full rounded-2xl object-cover"
+          class="aspect-[4/5] w-full rounded-3xl object-cover ring-1 ring-fg/10"
         />
       </div>
     </div>

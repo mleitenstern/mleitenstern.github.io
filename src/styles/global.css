@@ -5,6 +5,7 @@
 
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -17,7 +18,7 @@
   --color-accent: var(--accent);
 }
 
-/* --accent-light / --accent-dark are set from src/config.ts in BaseLayout */
+/* --accent-light / --accent-dark are set from content/site.yaml in BaseLayout */
 :root {
   --bg: #f5f5f5;
   --fg: #171717;
@@ -48,6 +49,17 @@ body {
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
+}
+
+/* Headings use the display font. In the base layer, so utilities such as
+   font-mono (small caption headings) still take precedence. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
 }
 
 ::selection {
