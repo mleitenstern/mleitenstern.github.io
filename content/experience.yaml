@@ -30,6 +30,15 @@
         - Calibration of perception sensors
         - Design of software components for LiDAR/Radar localization and mapping
         - Software deployment in testing and competition series
+  competitions:
+    - name: Abu Dhabi Autonomous Racing League (A2RL)
+      link: https://a2rl.io
+    - name: Indy Autonomous Challenge (IAC)
+      link: https://www.indyautonomouschallenge.com
+  successes:
+    - 1st place at CES Las Vegas 2024 (IAC)
+    - 1st place at A2RL 2024
+    - 1st place at A2RL 2025
   photos:
     - src: images/tum-autonomous-motorsport/a2rl-2025-team-car.jpg
       alt: The TUM Autonomous Motorsport team celebrating with a trophy around their racecar at night
@@ -68,6 +77,12 @@
     - Construction and analysis of strength/stiffness
     - Assembly and testing of suspension components
     - Data analysis and testing
+  successes:
+    - 1st place at FS East 2019
+    - 1st place at FSA 2019
+    - 1st place at FSG 2019
+    - 1st place at FS Spain 2019
+    - 2nd place at FSG 2021
   photos:
     - src: images/tufast/fsg-2019-track.jpg
       alt: TUfast racecar number 31 driving between cones at Formula Student Germany 2019

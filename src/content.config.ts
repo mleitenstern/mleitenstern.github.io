@@ -109,6 +109,10 @@ const timelineEntry = ({ image }: SchemaContext) => z.object({
   logoFill: z.boolean().default(false),
   date: text,
   bullets: z.array(bullet).default([]),
+  /** Competitions taken part in, linked to their websites */
+  competitions: z.array(z.object({ name: z.string(), link: url }).strict()).default([]),
+  /** Results, shown as a list like the bullets */
+  successes: z.array(text).default([]),
   /** Linked as "Watch on YouTube": the id from the video's URL */
   youtubeId: z.string().optional(),
   /** Photos below the entry; a click enlarges them */
@@ -167,6 +171,9 @@ const pages = defineCollection({
         skills: z.string().default("Skills"),
         experience: z.string().default("Experience"),
         education: z.string().default("Education"),
+        /** Captions above the competitions and successes of a timeline entry */
+        competitions: z.string().default("Competitions"),
+        successes: z.string().default("Successes"),
       })
       .strict()
       .default({}),

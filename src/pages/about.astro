@@ -50,8 +50,8 @@ const education = await getList("education");
     class="scroll-mt-[5.5rem] pb-16 lg:h-[calc(100svh-5.5rem)] lg:min-h-[32rem] lg:pb-0"
   >
     <div class="grid h-full grid-cols-1 divide-y-2 divide-fg/15 lg:grid-cols-2 lg:divide-x-2 lg:divide-y-0">
-      <TimelinePanel id="experience" heading={about.sections.experience} items={experience} />
-      <TimelinePanel id="education" heading={about.sections.education} items={education} />
+      <TimelinePanel id="experience" heading={about.sections.experience} items={experience} labels={about.sections} />
+      <TimelinePanel id="education" heading={about.sections.education} items={education} labels={about.sections} />
     </div>
   </section>
 </BaseLayout>

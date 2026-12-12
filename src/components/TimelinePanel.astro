@@ -8,9 +8,11 @@ interface Props {
   id: string;
   heading: string;
   items: TimelineEntry[];
+  /** Captions for competitions and successes in the entries */
+  labels: { competitions: string; successes: string };
 }
 
-const { id, heading, items } = Astro.props;
+const { id, heading, items, labels } = Astro.props;
 const headingId = `${id}-heading`;
 ---
 
@@ -31,7 +33,7 @@ const headingId = `${id}-heading`;
           class="scroll-panel h-full lg:overflow-y-auto"
         >
           <div class="mx-auto max-w-3xl px-6 pt-8 pb-16 md:px-10">
-            <Timeline items={items} />
+            <Timeline items={items} labels={labels} />
           </div>
         </div>
         <div

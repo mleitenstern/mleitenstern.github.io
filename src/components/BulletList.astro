@@ -4,6 +4,7 @@
 // - { text, items } shows `text` as a caption above a list of the items
 // - other text is a point with a chevron marker; consecutive points form one list
 import Icon from "./Icon.astro";
+import { captionClass } from "../lib/styles";
 import type { Bullet } from "../lib/content";
 
 interface Props {
@@ -28,7 +29,6 @@ for (const bullet of bullets) {
   else blocks.push({ kind: "list", items: [bullet] });
 }
 
-const captionClass = "font-mono text-xs leading-snug font-medium tracking-widest text-balance text-accent uppercase";
 ---
 
 <div class="mt-5 space-y-5">

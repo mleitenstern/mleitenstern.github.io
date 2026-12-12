@@ -98,7 +98,7 @@ Fields marked *optional* can be left out.
 | `title` | *optional* Page name in the browser tab |
 | `description` | *optional* Description for search engines (defaults to the site description) |
 | `eyebrow` | *optional* Small label above the headline (home: defaults to the site title) |
-| `sections` | *optional, About page* Headings `biography`, `skills`, `experience`, `education` |
+| `sections` | *optional, About page* Headings `biography`, `skills`, `experience`, `education`, and the captions `competitions` and `successes` used in the timeline entries |
 | `facts` | *optional, Home page* Key facts between the intro and the buttons: a list of `value` (e.g. `4+`) and `label` (e.g. `Years of coding experience`) |
 | `background` | *optional, Home page* Looping background video behind the top of the page: `video` (an `.mp4` in `public/media/`) and `poster` (still image shown until it plays, and instead of it for visitors who turn off animations). Remove the block to show no video |
 
@@ -125,6 +125,8 @@ A list of groups (one column each), each with a `title` and a list of `skills`:
 | `logoFill` | *optional* `true` fills the marker edge to edge (round logos, or logos with their own background); otherwise the logo sits padded on white |
 | `youtubeId` | *optional* Adds a "Watch on YouTube" link: the id from the video's URL (`youtube.com/watch?v=<id>`) |
 | `bullets` | *optional* Bullet points (see below) |
+| `competitions` | *optional* Competitions with links to their websites: a list of `name` and `link` |
+| `successes` | *optional* Results, shown as a list below the competitions, e.g. `1st place at A2RL 2024` |
 | `photos` | *optional* Photos below the entry, enlarged on click (see below) |
 
 A bullet is plain text, a labeled fact, or a caption with sub-points:

@@ -1,0 +1,41 @@
+---
+// Competitions (links to their websites) and successes of a timeline entry.
+// The successes are a list in the same style as the bullet points.
+import BulletList from "./BulletList.astro";
+import Icon from "./Icon.astro";
+import { captionClass } from "../lib/styles";
+import type { TimelineEntry } from "../lib/content";
+
+interface Props {
+  competitions: TimelineEntry["competitions"];
+  successes: TimelineEntry["successes"];
+  /** Captions, from `sections` in content/pages/about.md */
+  labels: { competitions: string; successes: string };
+}
+
+const { competitions, successes, labels } = Astro.props;
+---
+
+{
+  competitions.length > 0 && (
+    <div class="mt-5">
+      <p class={`${captionClass} mb-2.5`}>{labels.competitions}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {competitions.map((competition) => (
+          <li>
+            <a
+              href={competition.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-underline inline-flex items-center gap-1.5 leading-relaxed font-medium text-fg"
+            >
+              {competition.name}
+              <Icon name="external-link" class="h-4 w-4 shrink-0 text-muted" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+{successes.length > 0 && <BulletList bullets={[{ text: labels.successes, items: successes }]} />}

@@ -1,6 +1,7 @@
 ---
 // Vertical timeline whose line fills as you scroll (see src/scripts/site.ts).
 import BulletList from "./BulletList.astro";
+import Competitions from "./Competitions.astro";
 import Gallery from "./Gallery.astro";
 import YouTubeLink from "./YouTubeLink.astro";
 import type { TimelineEntry } from "../lib/content";
@@ -8,9 +9,11 @@ import type { TimelineEntry } from "../lib/content";
 interface Props {
   /** Entries from content/experience.yaml or content/education.yaml */
   items: TimelineEntry[];
+  /** Captions for competitions and successes (`sections` in content/pages/about.md) */
+  labels: { competitions: string; successes: string };
 }
 
-const { items } = Astro.props;
+const { items, labels } = Astro.props;
 ---
 
 <div data-timeline class="relative">
@@ -54,6 +57,7 @@ const { items } = Astro.props;
           </p>
           <p class="mt-1 font-mono text-sm text-muted">{item.date}</p>
           {item.bullets.length > 0 && <BulletList bullets={item.bullets} />}
+          <Competitions competitions={item.competitions} successes={item.successes} labels={labels} />
           {item.youtubeId && <YouTubeLink id={item.youtubeId} title={`${item.title} – ${item.organization}`} />}
           {item.photos.length > 0 && <Gallery photos={item.photos} label={item.organization} />}
         </li>
