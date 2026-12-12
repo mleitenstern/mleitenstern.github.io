@@ -1,0 +1,28 @@
+---
+// Muted, looping background video, from a page's `background` in content/pages/*.md.
+// Fills the nearest positioned parent behind its content, faded out at the top and
+// bottom edges. Plays only while visible and not with reduced motion, which keeps
+// the still image instead (src/scripts/site.ts).
+interface Props {
+  video: string;
+  poster?: string;
+}
+
+const { video, poster } = Astro.props;
+---
+
+<div aria-hidden="true" class="background-video pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+  <video
+    data-autoplay
+    data-background
+    muted
+    loop
+    playsinline
+    preload="none"
+    tabindex="-1"
+    poster={poster}
+    class="h-full w-full object-cover opacity-30 dark:opacity-45"
+  >
+    <source src={video} type={video.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+  </video>
+</div>

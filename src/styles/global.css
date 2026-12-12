@@ -285,6 +285,11 @@ html:not(.js) .timeline-dot::after {
   color: var(--accent);
 }
 
+/* Background video: fade out at the top and bottom edges */
+.background-video {
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent);
+}
+
 /* Mobile menu */
 .mobile-menu {
   visibility: hidden;

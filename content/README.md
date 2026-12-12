@@ -98,6 +98,7 @@ Fields marked *optional* can be left out.
 | `description` | *optional* Description for search engines (defaults to the site description) |
 | `eyebrow` | *optional* Small label above the headline (home: defaults to the site title) |
 | `sections` | *optional, About page* Headings `biography`, `skills`, `experience`, `education` |
+| `background` | *optional, Home page* Looping background video behind the top of the page: `video` (an `.mp4` in `public/media/`) and `poster` (still image shown until it plays, and instead of it for visitors who turn off animations). Remove the block to show no video |
 
 ### `skills.yaml`
 
@@ -171,6 +172,18 @@ Grouped by year automatically, newest first; within a year, the file order is ke
 | `code` | *optional* Code repository URL |
 
 ## Images and files
+
+Keep background videos short and small: a muted 10-second excerpt without audio, about 1–2 MB.
+The current one was cut from the full recording with:
+
+```bash
+ffmpeg -ss 9 -t 10 -i yas_localization_2026.mp4 -an \
+  -vf "fps=24,scale=960:-2,fade=t=in:st=0:d=0.6,fade=t=out:st=9.4:d=0.6" \
+  -c:v libx264 -preset slow -crf 33 -pix_fmt yuv420p -movflags +faststart public/media/home-background.mp4
+ffmpeg -ss 9.8 -i yas_localization_2026.mp4 -frames:v 1 -vf scale=960:-2 -quality 70 public/media/home-background.webp
+```
+
+`-ss` is the start second, `-t` the length; the fades make the loop restart smoothly.
 
 Files in `public/` are served as they are: `public/logos/orgs/bmw.svg` is referenced as
 `/logos/orgs/bmw.svg`. The portrait and the round header logo are in `src/assets/` and are

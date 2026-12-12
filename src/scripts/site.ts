@@ -154,7 +154,8 @@ function initVideos() {
   videoObserver?.disconnect();
   const videos = document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
   if (reducedMotion.matches) {
-    videos.forEach((video) => (video.controls = true));
+    // Previews get controls to play by hand; background videos keep their still image
+    videos.forEach((video) => (video.controls = !video.hasAttribute("data-background")));
     return;
   }
   videoObserver = new IntersectionObserver(

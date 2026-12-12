@@ -131,6 +131,15 @@ const pages = defineCollection({
     headline: z.string(),
     /** Small label above the headline */
     eyebrow: z.string().optional(),
+    /** Muted, looping background video behind the top of the page (home page) */
+    background: z
+      .object({
+        video: publicPath,
+        /** Still image shown until the video plays, and instead of it with reduced motion */
+        poster: publicPath.optional(),
+      })
+      .strict()
+      .optional(),
     /** Section headings (About page) */
     sections: z
       .object({
