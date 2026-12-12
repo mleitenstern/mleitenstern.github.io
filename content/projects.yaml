@@ -47,3 +47,16 @@
     url: https://doi.org/10.21105/joss.10459
   license: Apache-2.0
   tags: [C++, ROS 2, pip, PCL, Point Clouds]
+
+- name: FlexMap Fusion
+  description: Georeferencing of lanelet2 HD maps with GNSS data and their automated enrichment with semantic information from OpenStreetMap. Available as ROS 2 package for Autoware.
+  media:
+    - src: /projects/flexmap-fusion/pipeline.webp
+      caption: Offline mapping pipeline
+      background: "#ffffff"
+  github: https://github.com/TUMFTM/FlexMap_Fusion
+  paper:
+    label: IEEE IV 2024
+    url: https://doi.org/10.1109/IV55156.2024.10588414
+  license: Apache-2.0
+  tags: [C++, ROS 2, Autoware, Lanelet2, OpenStreetMap]

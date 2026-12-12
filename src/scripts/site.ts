@@ -1,7 +1,7 @@
 // Client-side behaviour. Runs once; listeners use event delegation or
 // `astro:page-load` so they keep working across page transitions.
 
-// ---- Clicks: theme toggle, mobile menu, YouTube embeds -----------------------
+// ---- Clicks: theme toggle, mobile menu, photo lightbox ----------------------
 
 function setMenu(open: boolean) {
   const button = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
@@ -12,47 +12,81 @@ function setMenu(open: boolean) {
   menu.toggleAttribute("data-open", open);
 }
 
-const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
+// ---- Photo lightbox (Lightbox.astro, Gallery.astro) ------------------------
 
-/** Replaces the thumbnail placeholder with the playing YouTube player. */
-function playYouTube(button: HTMLElement, muted: boolean) {
-  const id = button.dataset.youtube;
-  if (!id || button.parentElement?.querySelector("iframe")) return;
-  const params = new URLSearchParams({
-    autoplay: "1",
-    mute: muted ? "1" : "0", // browsers only autoplay without a click when muted
-    playsinline: "1",
-    rel: "0",
-    loop: "1",
-    playlist: id, // required for loop
-    enablejsapi: "1", // lets us pause/resume it on scroll
-    origin: window.location.origin,
-  });
-  const iframe = document.createElement("iframe");
-  iframe.src = `${YOUTUBE_ORIGIN}/embed/${encodeURIComponent(id)}?${params}`;
-  iframe.title = button.dataset.title ?? "YouTube video";
-  iframe.allow =
-    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  iframe.allowFullscreen = true;
-  if (muted) {
-    // Autoplay: keep the thumbnail visible until the player has loaded and
-    // started, then fade the player in over it (avoids a black flash).
-    iframe.className = "absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700";
-    iframe.addEventListener(
-      "load",
-      () =>
-        setTimeout(() => {
-          iframe.classList.remove("opacity-0");
-          setTimeout(() => button.remove(), 800);
-        }, 700),
-      { once: true },
-    );
-    button.after(iframe);
-  } else {
-    iframe.className = "absolute inset-0 h-full w-full";
-    button.replaceWith(iframe);
-  }
+let gallery: HTMLElement[] = []; // the [data-lightbox-item] buttons of the open gallery
+let current = 0;
+let lightboxOpener: HTMLElement | null = null; // gets the focus back on close
+
+const lightboxPart = <T extends HTMLElement>(name: string) =>
+  document.querySelector<T>(`[data-lightbox] [data-lightbox-${name}]`);
+
+/** Fills the lightbox with photo `index` of the open gallery (wrapping around). */
+function showPhoto(index: number) {
+  const image = lightboxPart<HTMLImageElement>("image");
+  if (!image || gallery.length === 0) return;
+  current = (index + gallery.length) % gallery.length;
+  const photo = gallery[current].dataset;
+
+  image.classList.add("is-loading");
+  image.width = Number(photo.width);
+  image.height = Number(photo.height);
+  image.sizes = "100vw";
+  image.srcset = photo.srcset ?? "";
+  image.src = photo.src ?? "";
+  image.alt = photo.alt ?? "";
+  if (image.complete) image.classList.remove("is-loading");
+
+  lightboxPart("caption")!.textContent = photo.caption ?? "";
+  lightboxPart("credit")!.textContent = photo.credit ?? "";
+  lightboxPart("counter")!.textContent = gallery.length > 1 ? `${current + 1} / ${gallery.length}` : "";
+  for (const button of ["prev", "next"]) lightboxPart(button)!.hidden = gallery.length < 2;
+
+  // Load the next photo in the background, so paging forward is instant
+  const next = gallery[(current + 1) % gallery.length].dataset;
+  if (gallery.length > 1) Object.assign(new Image(), { sizes: "100vw", srcset: next.srcset ?? "", src: next.src ?? "" });
 }
+
+function openLightbox(item: HTMLElement) {
+  const dialog = document.querySelector<HTMLDialogElement>("dialog[data-lightbox]");
+  const group = item.closest("[data-lightbox-group]");
+  if (!dialog || !group) return;
+  gallery = [...group.querySelectorAll<HTMLElement>("[data-lightbox-item]")];
+  lightboxOpener = item;
+  showPhoto(gallery.indexOf(item));
+  dialog.showModal();
+}
+
+function closeLightbox() {
+  document.querySelector<HTMLDialogElement>("dialog[data-lightbox]")?.close();
+}
+
+// Image finished loading: fade it in
+document.addEventListener(
+  "load",
+  (event) => (event.target as Element).matches?.("[data-lightbox-image]") && (event.target as Element).classList.remove("is-loading"),
+  true,
+);
+// Closed by any means (also Escape): focus the photo that was opened
+document.addEventListener(
+  "close",
+  (event) => {
+    if ((event.target as Element).matches("[data-lightbox]")) lightboxOpener?.focus();
+  },
+  true,
+);
+
+// Swipe left or right to page through the photos
+let touchX: number | null = null;
+document.addEventListener("touchstart", (event) => {
+  touchX = (event.target as Element).closest("[data-lightbox]") ? event.touches[0].clientX : null;
+}, { passive: true });
+document.addEventListener("touchend", (event) => {
+  if (touchX === null) return;
+  const distance = event.changedTouches[0].clientX - touchX;
+  if (Math.abs(distance) > 50) showPhoto(current + (distance < 0 ? 1 : -1));
+  touchX = null;
+}, { passive: true });
 
 document.addEventListener("click", (event) => {
   const target = event.target as Element;
@@ -71,12 +105,21 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  const video = target.closest<HTMLElement>("[data-youtube]");
-  if (video) playYouTube(video, false);
+  const photo = target.closest<HTMLElement>("[data-lightbox-item]");
+  if (photo) return openLightbox(photo);
+  if (target.closest("[data-lightbox-close]")) return closeLightbox();
+  if (target.closest("[data-lightbox-prev]")) return showPhoto(current - 1);
+  if (target.closest("[data-lightbox-next]")) return showPhoto(current + 1);
+  // A click next to the photo (on the dark backdrop) closes the lightbox
+  if (target.matches("[data-lightbox], [data-lightbox-stage]")) closeLightbox();
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setMenu(false);
+  if (document.querySelector("dialog[data-lightbox][open]")) {
+    if (event.key === "ArrowLeft") showPhoto(current - 1);
+    if (event.key === "ArrowRight") showPhoto(current + 1);
+  }
 });
 
 // ---- Reveal elements with [data-reveal] when they scroll into view ----------
@@ -172,43 +215,8 @@ function initVideos() {
   videos.forEach((video) => videoObserver!.observe(video));
 }
 
-// ---- YouTube videos autoplay (muted) while in view --------------------------
-
-let youTubeObserver: IntersectionObserver | undefined;
-
-function youTubeCommand(iframe: HTMLIFrameElement, func: "playVideo" | "pauseVideo") {
-  iframe.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), YOUTUBE_ORIGIN);
-}
-
-function initYouTube() {
-  youTubeObserver?.disconnect();
-  if (reducedMotion.matches) return; // stays click-to-play
-  youTubeObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const box = entry.target as HTMLElement;
-        const iframe = box.querySelector("iframe");
-        if (entry.intersectionRatio >= 0.6) {
-          if (iframe) youTubeCommand(iframe, "playVideo");
-          else {
-            const button = box.querySelector<HTMLElement>("[data-youtube]");
-            if (button) playYouTube(button, true);
-          }
-          box.dataset.inView = "";
-        } else {
-          if (iframe) youTubeCommand(iframe, "pauseVideo");
-          delete box.dataset.inView;
-        }
-      }
-    },
-    { threshold: [0, 0.6] },
-  );
-  document.querySelectorAll("[data-youtube-box]").forEach((box) => youTubeObserver!.observe(box));
-}
-
 document.addEventListener("astro:page-load", () => {
   initReveal();
   updateTimelines();
   initVideos();
-  initYouTube();
 });

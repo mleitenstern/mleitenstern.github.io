@@ -1,0 +1,52 @@
+---
+// Full-screen viewer for the photos of a gallery (Gallery.astro). One per page,
+// in BaseLayout; opened and filled by src/scripts/site.ts. Closes with Escape,
+// the close button or a click next to the photo; arrow keys, the side buttons
+// and swiping page through the gallery.
+import Icon from "./Icon.astro";
+
+const roundButton =
+  "grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 focus-visible:bg-white/25";
+---
+
+<dialog
+  id="lightbox"
+  data-lightbox
+  aria-label="Photo viewer"
+  class="lightbox m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-white"
+>
+  <div data-lightbox-stage class="relative flex h-full w-full items-center justify-center px-4 py-16 sm:px-20">
+    <figure class="flex max-h-full min-h-0 max-w-full flex-col items-center">
+      <img
+        data-lightbox-image
+        alt=""
+        decoding="async"
+        class="lightbox-image max-h-[calc(100dvh-11rem)] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+      />
+      <figcaption class="mt-3 flex max-w-2xl flex-wrap items-baseline justify-center gap-x-4 gap-y-1 text-center">
+        <span data-lightbox-caption class="text-sm text-white/90 empty:hidden"></span>
+        <span data-lightbox-credit class="font-mono text-xs text-white/65 empty:hidden"></span>
+        <span data-lightbox-counter class="font-mono text-xs text-white/65 empty:hidden"></span>
+      </figcaption>
+    </figure>
+  </div>
+  <button type="button" data-lightbox-close aria-label="Close" class:list={[roundButton, "absolute top-4 right-4"]}>
+    <Icon name="x" class="h-6 w-6" />
+  </button>
+  <button
+    type="button"
+    data-lightbox-prev
+    aria-label="Previous photo"
+    class:list={[roundButton, "absolute top-1/2 left-3 -translate-y-1/2 max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0"]}
+  >
+    <Icon name="chevron-left" class="h-6 w-6" />
+  </button>
+  <button
+    type="button"
+    data-lightbox-next
+    aria-label="Next photo"
+    class:list={[roundButton, "absolute top-1/2 right-3 -translate-y-1/2 max-sm:top-auto max-sm:bottom-4 max-sm:translate-y-0"]}
+  >
+    <Icon name="chevron-right" class="h-6 w-6" />
+  </button>
+</dialog>

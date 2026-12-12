@@ -13,7 +13,10 @@ FROM deps AS dev
 ENV ASTRO_TELEMETRY_DISABLED=1
 COPY --chown=node:node . .
 EXPOSE 4321
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "4321"]
+# `astro sync` first writes .astro/content-assets.mjs (the photos used in
+# content/). Without it, a fresh container's dev server never picks up photos
+# added while it runs, and the page stops rendering at the new photo.
+CMD ["sh", "-c", "npx astro sync; exec npm run dev -- --host 0.0.0.0 --port 4321"]
 
 # ---- build: produce the static site in /app/dist -----------------------------
 FROM deps AS build

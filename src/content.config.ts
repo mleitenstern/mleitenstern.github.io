@@ -3,7 +3,7 @@
 // naming the file and field. See content/README.md for the editor's view.
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { defineCollection, z } from "astro:content";
+import { defineCollection, z, type SchemaContext } from "astro:content";
 import { glob, type Loader } from "astro/loaders";
 import { load } from "js-yaml";
 import { iconNames } from "./lib/icons";
@@ -83,8 +83,23 @@ const bullet = z.union([z.string(), z.object({ text: z.string(), items: z.array(
 /** Free text that may also be written as a bare number (e.g. date: 2024) */
 const text = z.preprocess((value) => (typeof value === "number" ? String(value) : value), z.string());
 
+/**
+ * A photo in content/images/, with its path written relative to the YAML file
+ * (images/…). Astro checks that it exists and makes the resized versions.
+ */
+const photo = (image: SchemaContext["image"]) =>
+  z.object({
+    src: z.preprocess((path) => (typeof path === "string" && !/^\.{0,2}\//.test(path) ? `./${path}` : path), image()),
+    /** Describes the photo for screen readers and search engines */
+    alt: z.string().min(1),
+    /** Shown below the enlarged photo */
+    caption: z.string().optional(),
+    /** Photographer or copyright, shown below the photos and the enlarged photo */
+    credit: z.string().optional(),
+  }).strict();
+
 /** One entry of the experience or education timeline */
-const timelineEntry = z.object({
+const timelineEntry = ({ image }: SchemaContext) => z.object({
   title: z.string(),
   organization: z.string(),
   link: url.optional(),
@@ -94,7 +109,10 @@ const timelineEntry = z.object({
   logoFill: z.boolean().default(false),
   date: text,
   bullets: z.array(bullet).default([]),
+  /** Linked as "Watch on YouTube": the id from the video's URL */
   youtubeId: z.string().optional(),
+  /** Photos below the entry; a click enlarges them */
+  photos: z.array(photo(image)).default([]),
 }).strict();
 
 // ---- Collections ----------------------------------------------------------------
@@ -131,6 +149,8 @@ const pages = defineCollection({
     headline: z.string(),
     /** Small label above the headline */
     eyebrow: z.string().optional(),
+    /** Key facts shown as large numbers with a label (home page) */
+    facts: z.array(z.object({ value: text, label: z.string() }).strict()).default([]),
     /** Muted, looping background video behind the top of the page (home page) */
     background: z
       .object({
@@ -212,8 +232,12 @@ const publications = defineCollection({
     title: z.string(),
     authors: z.array(z.string()).min(1),
     venue: z.string(),
+    /** Short name of the journal or conference, shown in the top right corner, e.g. "IROS" */
+    venueShort: z.string().optional(),
     year: z.number().int(),
     type: z.enum(["journal", "conference", "preprint"]),
+    /** Highlighted with a gold "Featured" badge */
+    featured: z.boolean().default(false),
     /** Short status note, e.g. "Accepted at IROS 2026" */
     note: z.string().optional(),
     doi: z.string().optional(),

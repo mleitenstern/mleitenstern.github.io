@@ -1,5 +1,6 @@
 ---
-// One publication: type badge and note, title, authors (own name highlighted),
+// One publication: type badge, gold "Featured" badge and note, the journal or
+// conference in the top right corner, title, authors (own name highlighted),
 // venue and links to the DOI, arXiv and code.
 import Icon from "./Icon.astro";
 import type { IconName } from "../lib/icons";
@@ -29,12 +30,29 @@ if (pub.code) links.push({ href: pub.code, label: "Code", icon: "github", title:
 ---
 
 <article>
-  <p class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-widest uppercase">
-    <span class="rounded-full border-2 border-accent px-2.5 py-0.5 text-accent">
-      {typeLabel[pub.type]}
-    </span>
-    {pub.note && <span class="text-muted">{pub.note}</span>}
-  </p>
+  <div class="flex items-start justify-between gap-4">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs tracking-widest uppercase">
+      <span class="rounded-full border-2 border-accent px-2.5 py-0.5 text-accent">
+        {typeLabel[pub.type]}
+      </span>
+      {
+        pub.featured && (
+          <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-amber-400 bg-linear-to-br from-amber-200 via-amber-300 to-amber-400 px-2.5 py-0.5 font-semibold text-amber-950 shadow-sm shadow-amber-500/30">
+            <Icon name="star" class="h-3 w-3 fill-current" />
+            Featured
+          </span>
+        )
+      }
+      {pub.note && <span class="text-muted">{pub.note}</span>}
+    </p>
+    {
+      pub.venueShort && (
+        <p class="shrink-0 pt-0.5 text-right font-display text-lg leading-none font-extrabold tracking-tight text-fg/70 md:text-xl">
+          {pub.venueShort}
+        </p>
+      )
+    }
+  </div>
   <h3 class="mt-4 text-xl leading-snug font-bold text-balance md:text-2xl">
     {
       links[0] ? (

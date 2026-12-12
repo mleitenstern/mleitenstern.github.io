@@ -1,15 +1,18 @@
 # Publications on the Publications page, newest first (grouped by year automatically).
 # Copied from Google Scholar and completed with DOIs and full author lists from
 # Crossref/arXiv. Fields are explained in content/README.md ("Publications").
-# Your own name (from content/site.yaml) is highlighted in the author lists.
+# Your own name (from content/site.yaml) is highlighted in the author lists;
+# `featured: true` adds a gold "Featured" badge.
 
 - title: "PointCloudCrafter: Tools for Handling, Manipulating and Analyzing of Point Clouds"
   authors:
     - Dominik Kulmer
     - Maximilian Leitenstern
   venue: "Journal of Open Source Software, vol. 11, no. 122, p. 10459"
+  venueShort: JOSS
   year: 2026
   type: journal
+  featured: true
   doi: 10.21105/joss.10459
   code: https://github.com/TUMFTM/PointCloudCrafter
 
@@ -22,8 +25,10 @@
     - Dominik Kulmer
     - Markus Lienkamp
   venue: "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 13809–13816"
+  venueShort: IROS
   year: 2026
   type: conference
+  featured: true
   doi: 10.1109/IROS61738.2026.11777136
   arxiv: "2606.26010"
   code: https://github.com/TUMFTM/FAR-LIO
@@ -51,6 +56,7 @@
     - Johannes Betz
     - Markus Lienkamp
   venue: "arXiv preprint arXiv:2602.08571"
+  venueShort: arXiv
   year: 2026
   type: preprint
   arxiv: "2602.08571"
@@ -66,6 +72,7 @@
     - Jian-Jia Chen
     - Markus Lienkamp
   venue: "IEEE Access, vol. 13, pp. 112654–112672"
+  venueShort: IEEE Access
   year: 2025
   type: journal
   doi: 10.1109/ACCESS.2025.3582868
@@ -79,8 +86,10 @@
     - Marcel Weinmann
     - Markus Lienkamp
   venue: "11th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2025), pp. 157–165"
+  venueShort: VEHITS
   year: 2025
   type: conference
+  featured: true
   doi: 10.5220/0013359600003941
   arxiv: "2502.00395"
   code: https://github.com/TUMFTM/FlexCloud
@@ -92,6 +101,7 @@
     - Marcel Weinmann
     - Markus Lienkamp
   venue: "11th International Conference on Vehicle Technology and Intelligent Transport Systems (VEHITS 2025), pp. 178–188"
+  venueShort: VEHITS
   year: 2025
   type: conference
   doi: 10.5220/0013405400003941
@@ -105,8 +115,10 @@
     - Dominik Kulmer
     - Johannes Betz
   venue: "2024 IEEE Intelligent Vehicles Symposium (IV), pp. 272–278"
+  venueShort: IEEE IV
   year: 2024
   type: conference
+  featured: true
   doi: 10.1109/IV55156.2024.10588414
   code: https://github.com/TUMFTM/FlexMap_Fusion
 
@@ -119,6 +131,7 @@
     - Christoph Weiß
     - Johannes Betz
   venue: "2023 IEEE SENSORS, pp. 1–4"
+  venueShort: IEEE SENSORS
   year: 2023
   type: conference
   doi: 10.1109/SENSORS56945.2023.10325207

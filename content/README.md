@@ -17,6 +17,7 @@ The code (`src/`) only decides how things look.
 | `education.yaml` | Education timeline on the About page |
 | `projects.yaml` | Projects on the Projects page |
 | `publications.yaml` | Publications on the Publications page |
+| `images/` | Photos for the timeline entries (see `photos` below) |
 
 Lists appear on the site in the order they have in the file.
 
@@ -98,6 +99,7 @@ Fields marked *optional* can be left out.
 | `description` | *optional* Description for search engines (defaults to the site description) |
 | `eyebrow` | *optional* Small label above the headline (home: defaults to the site title) |
 | `sections` | *optional, About page* Headings `biography`, `skills`, `experience`, `education` |
+| `facts` | *optional, Home page* Key facts between the intro and the buttons: a list of `value` (e.g. `4+`) and `label` (e.g. `Years of coding experience`) |
 | `background` | *optional, Home page* Looping background video behind the top of the page: `video` (an `.mp4` in `public/media/`) and `poster` (still image shown until it plays, and instead of it for visitors who turn off animations). Remove the block to show no video |
 
 ### `skills.yaml`
@@ -121,8 +123,9 @@ A list of groups (one column each), each with a `title` and a list of `skills`:
 | `link` | *optional* Website; makes the organization name a link |
 | `logo` | *optional* Round timeline marker, e.g. `/logos/orgs/bmw.svg` (in `public/logos/orgs/`) |
 | `logoFill` | *optional* `true` fills the marker edge to edge (round logos, or logos with their own background); otherwise the logo sits padded on white |
-| `youtubeId` | *optional* YouTube video shown below the entry: the id from the URL (`youtube.com/watch?v=<id>`) |
+| `youtubeId` | *optional* Adds a "Watch on YouTube" link: the id from the video's URL (`youtube.com/watch?v=<id>`) |
 | `bullets` | *optional* Bullet points (see below) |
+| `photos` | *optional* Photos below the entry, enlarged on click (see below) |
 
 A bullet is plain text, a labeled fact, or a caption with sub-points:
 
@@ -138,6 +141,21 @@ bullets:
 
 A bullet becomes a labeled fact when it starts with a short label (up to 40 characters)
 followed by `: `. Remember the quotes around text that contains `: `.
+
+Photos are shown as a mosaic below the entry (the first one large) in the order listed;
+a click enlarges them, and the arrows page through the photos of that entry. Put the files
+in `images/` and give the path from this folder:
+
+```yaml
+photos:
+  - src: images/tufast/fsg-2019-track.jpg     # JPEG, PNG or WebP in content/images/
+    alt: TUfast racecar driving between cones   # required: what the photo shows, for screen readers
+    caption: Formula Student Germany 2019       # optional: shown below the enlarged photo
+    credit: © FSG – Max Partenfelder            # optional: shown below the photos and the enlarged photo
+```
+
+A missing photo stops the build with `Image … does not exist`. The mosaic fills evenly
+with 3, 6 or 9 photos; otherwise the last photo is widened to fill its row.
 
 ### `projects.yaml`
 
@@ -164,8 +182,10 @@ Grouped by year automatically, newest first; within a year, the file order is ke
 | `title` | Paper title (in quotes, titles often contain colons) |
 | `authors` | List of full names; your `name` from `site.yaml` is highlighted |
 | `venue` | Journal or conference with volume and pages, as it should appear |
+| `venueShort` | *optional* Short name shown in the top right corner of the entry, e.g. `IROS` |
 | `year` | e.g. `2026` |
 | `type` | `journal`, `conference` or `preprint` |
+| `featured` | *optional* `true` adds a gold "Featured" badge |
 | `note` | *optional* Short status, e.g. `"Accepted at IROS 2026"` |
 | `doi` | *optional* e.g. `10.21105/joss.10459`; adds a DOI button (and the title links to it) |
 | `arxiv` | *optional* arXiv id **in quotes**, e.g. `"2606.26010"`; adds an arXiv link |
@@ -184,6 +204,19 @@ ffmpeg -ss 9.8 -i yas_localization_2026.mp4 -frames:v 1 -vf scale=960:-2 -qualit
 ```
 
 `-ss` is the start second, `-t` the length; the fades make the loop restart smoothly.
+
+Photos in `images/` are resized and converted to WebP during the build, so the site only
+loads what it shows. Still, shrink camera originals before adding them (this keeps the
+repository small) and remove their metadata, which can include the camera position:
+
+```bash
+convert original.jpg -auto-orient -profile sRGB.icc -resize '2560x2560>' -strip -quality 84 images/tufast/new-photo.jpg
+```
+
+`-profile sRGB.icc` (an sRGB color profile file) converts photos saved in another color
+space such as Adobe RGB, which would otherwise look dull; leave it out for photos without a
+profile. Many photos come with a credit the photographer asks for (see the photo's
+metadata, e.g. with `identify -verbose`): put it in `credit`.
 
 Files in `public/` are served as they are: `public/logos/orgs/bmw.svg` is referenced as
 `/logos/orgs/bmw.svg`. The portrait and the round header logo are in `src/assets/` and are

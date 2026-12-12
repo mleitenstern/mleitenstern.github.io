@@ -7,6 +7,7 @@ export type Page = CollectionEntry<"pages">["data"];
 export type SkillGroup = CollectionEntry<"skills">["data"];
 export type TimelineEntry = CollectionEntry<"experience">["data"];
 export type Bullet = TimelineEntry["bullets"][number];
+export type Photo = TimelineEntry["photos"][number];
 export type Project = CollectionEntry<"projects">["data"];
 export type Publication = CollectionEntry<"publications">["data"];
 

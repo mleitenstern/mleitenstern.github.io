@@ -30,6 +30,22 @@
         - Calibration of perception sensors
         - Design of software components for LiDAR/Radar localization and mapping
         - Software deployment in testing and competition series
+  photos:
+    - src: images/tum-autonomous-motorsport/a2rl-2025-team-car.jpg
+      alt: The TUM Autonomous Motorsport team celebrating with a trophy around their racecar at night
+      credit: © ASPIRE / A2RL
+    - src: images/tum-autonomous-motorsport/a2rl-2025-team-grid.jpg
+      alt: The TUM Autonomous Motorsport team cheering on the starting grid under the A2RL gantry
+      credit: © ASPIRE / A2RL
+    - src: images/tum-autonomous-motorsport/a2rl-2025-car-sunset.jpg
+      alt: The team's autonomous racecar at speed on Yas Marina Circuit at sunset
+      credit: © ASPIRE / A2RL
+    - src: images/tum-autonomous-motorsport/a2rl-2025-car-night.jpg
+      alt: The team's blue autonomous racecar ahead of an orange competitor at night
+      credit: © ASPIRE / A2RL
+    - src: images/tum-autonomous-motorsport/a2rl-2025-fireworks.jpg
+      alt: Fireworks over the grandstands of Yas Marina Circuit
+      credit: © ASPIRE / A2RL
 
 - title: Working Student
   organization: BMW Group
@@ -52,3 +68,13 @@
     - Construction and analysis of strength/stiffness
     - Assembly and testing of suspension components
     - Data analysis and testing
+  photos:
+    - src: images/tufast/fsg-2019-track.jpg
+      alt: TUfast racecar number 31 driving between cones at Formula Student Germany 2019
+      credit: © FSG – Max Partenfelder
+    - src: images/tufast/fsg-2019-speed.jpg
+      alt: TUfast racecar number 31 at speed at Formula Student Germany 2019
+      credit: © FSG – Oliver Peters
+    - src: images/tufast/fsg-2019-awards.jpg
+      alt: The TUfast team on stage at the Formula Student Germany 2019 awards as FSE Endurance winner
+      credit: © FSG – Alastair Rankin
