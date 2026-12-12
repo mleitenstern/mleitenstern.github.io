@@ -1,6 +1,6 @@
 ---
 // One publication: type badge and note, title, authors (own name highlighted),
-// venue and links to the paper, arXiv and code.
+// venue and links to the DOI, arXiv and code.
 import Icon from "./Icon.astro";
 import type { IconName } from "../lib/icons";
 import type { Publication } from "../lib/content";
@@ -22,10 +22,10 @@ const typeLabel: Record<Publication["type"], string> = {
 // Keep page ranges such as "157–165" on one line (word joiners around the dash)
 const keepRanges = (text: string) => text.replace(/(\d)–(\d)/g, "$1⁠–⁠$2");
 
-const links: { href: string; label: string; icon: IconName }[] = [];
-if (pub.doi) links.push({ href: `https://doi.org/${pub.doi}`, label: "Paper", icon: "paper" });
-if (pub.arxiv) links.push({ href: `https://arxiv.org/abs/${pub.arxiv}`, label: "arXiv", icon: "book" });
-if (pub.code) links.push({ href: pub.code, label: "Code", icon: "github" });
+const links: { href: string; label: string; icon: IconName; title: string }[] = [];
+if (pub.doi) links.push({ href: `https://doi.org/${pub.doi}`, label: "DOI", icon: "paper", title: `DOI: ${pub.doi}` });
+if (pub.arxiv) links.push({ href: `https://arxiv.org/abs/${pub.arxiv}`, label: "arXiv", icon: "book", title: `arXiv: ${pub.arxiv}` });
+if (pub.code) links.push({ href: pub.code, label: "Code", icon: "github", title: "Source code" });
 ---
 
 <article>
@@ -68,6 +68,7 @@ if (pub.code) links.push({ href: pub.code, label: "Code", icon: "github" });
           <li>
             <a
               href={link.href}
+              title={link.title}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 rounded-full border-2 border-fg px-3.5 py-1 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"

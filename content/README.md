@@ -167,7 +167,7 @@ Grouped by year automatically, newest first; within a year, the file order is ke
 | `year` | e.g. `2026` |
 | `type` | `journal`, `conference` or `preprint` |
 | `note` | *optional* Short status, e.g. `"Accepted at IROS 2026"` |
-| `doi` | *optional* e.g. `10.21105/joss.10459`; adds a Paper link |
+| `doi` | *optional* e.g. `10.21105/joss.10459`; adds a DOI button (and the title links to it) |
 | `arxiv` | *optional* arXiv id **in quotes**, e.g. `"2606.26010"`; adds an arXiv link |
 | `code` | *optional* Code repository URL |
 

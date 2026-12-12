@@ -15,8 +15,8 @@
   github: https://github.com/TUMFTM/FAR-LIO
   docs: https://tumftm.github.io/FAR-LIO
   paper:
-    label: arXiv 2026
-    url: https://arxiv.org/abs/2606.26010
+    label: IROS 2026
+    url: https://doi.org/10.1109/IROS61738.2026.11777136
   license: Apache-2.0
   tags: [C++, CUDA, ROS 2, LiDAR, SLAM]
 

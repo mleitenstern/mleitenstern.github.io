@@ -21,10 +21,10 @@
     - Tobias Lasser
     - Dominik Kulmer
     - Markus Lienkamp
-  venue: "arXiv preprint arXiv:2606.26010"
+  venue: "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 13809–13816"
   year: 2026
-  type: preprint
-  note: "Accepted at IROS 2026"
+  type: conference
+  doi: 10.1109/IROS61738.2026.11777136
   arxiv: "2606.26010"
   code: https://github.com/TUMFTM/FAR-LIO
 
